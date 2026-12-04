@@ -113,7 +113,9 @@ def test_offline_bundle() -> None:
     assert_true("동탄역" in html and "기아 오토랜드 화성" in html, "Offline bundle missing scenario data")
     assert_true("computeSpectrum" in html, "Offline bundle missing scoring module")
     assert_true("renderSceneIllustration" in html, "Offline bundle missing SVG illustrations")
-    print(f"[PASS] Offline bundle verified ({bundle.stat().st_size / 1024:.1f} KB, 0 external deps)")
+    assert_true("__EMBEDDED_SLIDES_HTML__" in html, "Offline bundle missing embedded 17-slide PPT")
+    assert_true((ROOT / "dist-offline/slides.html").exists(), "dist-offline/slides.html missing")
+    print(f"[PASS] Offline bundle verified ({bundle.stat().st_size / 1024:.1f} KB, 0 external deps, PPT embedded)")
 
 
 def main() -> int:
