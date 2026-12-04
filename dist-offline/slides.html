@@ -1194,15 +1194,17 @@
           progressEl.style.width = (((current + 1) / total) * 100).toFixed(2) + '%';
           prevBtn.disabled = current === 0;
           nextBtn.disabled = current === total - 1;
-          history.replaceState(null, '', '#slide-' + (current + 1));
-        }
-
-        // Initial slide from hash (#slide-N)
-        const match = window.location.hash.match(/^#slide-(\d+)$/);
-        if (match) {
-          goTo(Number(match[1]) - 1);
-        } else {
-          goTo(0);
+          try {
+            if (
+              window.parent === window &&
+              (window.location.protocol === 'http:' ||
+                window.location.protocol === 'https:')
+            ) {
+              history.replaceState(null, '', '#slide-' + (current + 1));
+            }
+          } catch (e) {
+            // about:srcdoc 또는 file:// 환경에서는 해시 변경 무시
+          }
         }
 
         prevBtn.addEventListener('click', function () { goTo(current - 1); });
@@ -1224,11 +1226,15 @@
         });
 
         function toggleFullscreen() {
-          if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen().catch(function () {});
-          } else {
-            document.exitFullscreen().catch(function () {});
-          }
+          try {
+            if (!document.fullscreenElement) {
+              const p = document.documentElement.requestFullscreen();
+              if (p && p.catch) p.catch(function () {});
+            } else {
+              const p = document.exitFullscreen();
+              if (p && p.catch) p.catch(function () {});
+            }
+          } catch (e) {}
         }
         document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
 
@@ -1295,6 +1301,14 @@
           if (m) goTo(Number(m[1]) - 1);
         });
         window.addEventListener('resize', scaleSlide);
+
+        // Initial slide from hash (#slide-N)
+        const initMatch = window.location.hash.match(/^#slide-(\d+)$/);
+        if (initMatch) {
+          goTo(Number(initMatch[1]) - 1);
+        } else {
+          goTo(0);
+        }
         scaleSlide();
       })();
     </script>
