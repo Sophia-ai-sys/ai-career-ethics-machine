@@ -987,23 +987,24 @@
 
     const drawBody = scenes[sceneType] || scenes.developer;
 
+    // SVG 내부 작은 글씨(10.5~16px)를 교실 가독성에 맞게 일괄 상향
+    const boostedBody = drawBody().replace(
+      /font-size="([0-9.]+)"/g,
+      function (_, raw) {
+        const n = parseFloat(raw);
+        let next = n;
+        if (n <= 11.5) next = n + 2.4;
+        else if (n <= 13.5) next = n + 2.0;
+        else if (n <= 16) next = n + 1.5;
+        return 'font-size="' + next.toFixed(1).replace(/\.0$/, '') + '"';
+      }
+    );
+
     return (
-      '<svg class="scene-svg" viewBox="0 0 480 264" role="img" aria-label="' +
+      '<svg class="scene-svg" viewBox="18 22 444 216" role="img" aria-label="' +
       (isA ? '선택 A 상황 그림' : '선택 B 상황 그림') +
       '">' +
-      '<rect x="0" y="0" width="480" height="264" rx="12" fill="#FFFFFF"/>' +
-      drawBody() +
-      // 하단 안내 바
-      '<rect x="20" y="242" width="150" height="18" rx="9" fill="' +
-      softBg +
-      '" stroke="' +
-      borderCol +
-      '" stroke-width="1"/>' +
-      '<text x="95" y="255" text-anchor="middle" fill="' +
-      accent +
-      '" font-size="10.5" font-weight="700">' +
-      pillText +
-      '</text>' +
+      boostedBody +
       '</svg>'
     );
   }

@@ -385,7 +385,7 @@ select:focus-visible {
 
 /* Judging Page — Streamlined Single-Screen Focus Layout */
 .judging-clean {
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
 }
 
@@ -686,7 +686,7 @@ select:focus-visible {
   align-items: stretch;
   gap: 22px;
   flex: 1;
-  max-width: 960px;
+  max-width: 1080px;
 }
 
 .choice-column {
@@ -763,16 +763,20 @@ select:focus-visible {
 }
 
 .choice-visual {
-  padding: 10px 14px 6px;
+  padding: 10px 12px 6px;
   background: #ffffff;
   flex-shrink: 0;
 }
 
 .scene-svg {
   width: 100%;
-  max-height: 184px;
   height: auto;
   display: block;
+}
+
+.scene-svg text {
+  font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  letter-spacing: -0.025em;
 }
 
 .choice-body {
