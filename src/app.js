@@ -111,8 +111,14 @@
     document.body.removeChild(ta);
   }
 
+  function resetScenarioPanels() {
+    state.summaryOpen = { A: false, B: false };
+    state.discussOpen = false;
+  }
+
   function advanceScenario() {
     const active = getActiveScenarios();
+    resetScenarioPanels();
     if (state.currentIndex < active.length - 1) {
       state.isTransitioning = true;
       render();
@@ -187,6 +193,7 @@
       stopQuizTimer();
       state.level = state.level === 'elementary' ? 'middle' : 'elementary';
       state.currentIndex = 0;
+      resetScenarioPanels();
       state.quiz.index = 0;
       state.quiz.secondsLeft = 20;
       App.dom.showToast(
@@ -203,6 +210,7 @@
       if (nextLevel === 'elementary' || nextLevel === 'middle') {
         state.level = nextLevel;
         state.currentIndex = 0;
+        resetScenarioPanels();
         render();
       }
       return;
@@ -213,6 +221,7 @@
       if (pack === 'core5' || pack === 'workplace10' || pack === 'all') {
         state.scenarioPack = pack;
         state.currentIndex = 0;
+        resetScenarioPanels();
         render();
         global.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -227,6 +236,7 @@
           ? pack
           : 'core5';
       state.currentIndex = 0;
+      resetScenarioPanels();
       state.sharedResult = null;
       state.view = 'judging';
       render();
@@ -238,6 +248,7 @@
       stopQuizTimer();
       const dest = target.getAttribute('data-nav');
       state.sharedResult = null;
+      if (dest === 'judging') resetScenarioPanels();
       state.view = dest;
       if (global.location.hash) {
         history.replaceState(null, '', global.location.pathname + global.location.search);
@@ -250,6 +261,7 @@
     if (target.hasAttribute('data-start-judging')) {
       stopQuizTimer();
       state.sharedResult = null;
+      resetScenarioPanels();
       state.view = 'judging';
       render();
       global.scrollTo({ top: 0, behavior: 'smooth' });
@@ -286,7 +298,7 @@
       return;
     }
 
-    // 모럴 머신 Sticky 요약 보기 / 숨기기 토글
+    // 요약 보기 / 닫기 토글 (문항 이동 시 자동 초기화)
     if (target.hasAttribute('data-toggle-summary')) {
       const side = target.getAttribute('data-toggle-summary');
       state.summaryOpen[side] = !state.summaryOpen[side];
@@ -297,6 +309,7 @@
     if (target.hasAttribute('data-prev-scenario')) {
       if (state.currentIndex > 0) {
         state.currentIndex -= 1;
+        resetScenarioPanels();
         render();
         global.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -325,6 +338,7 @@
       state.sharedResult = null;
       state.decisions = {};
       state.currentIndex = 0;
+      resetScenarioPanels();
       state.view = 'judging';
       if (global.location.hash) {
         history.replaceState(null, '', global.location.pathname + global.location.search);
@@ -377,6 +391,7 @@
       const idx = Number(target.getAttribute('data-edit-scenario'));
       if (!Number.isNaN(idx)) {
         state.currentIndex = idx;
+        resetScenarioPanels();
         state.view = 'judging';
         render();
         global.scrollTo({ top: 0, behavior: 'smooth' });
@@ -462,6 +477,7 @@
       if (pack === 'core5' || pack === 'workplace10' || pack === 'all') {
         state.scenarioPack = pack;
         state.currentIndex = 0;
+        resetScenarioPanels();
         render();
       }
       return;
