@@ -171,8 +171,8 @@ select:focus-visible {
 .page-wrap {
   max-width: 1340px;
   margin: 0 auto;
-  padding: 28px 24px 56px;
-  min-height: calc(100vh - 140px);
+  padding: 18px 24px 38px;
+  min-height: calc(100vh - 132px);
 }
 
 .page-narrow {
@@ -391,80 +391,164 @@ select:focus-visible {
   color: var(--muted);
 }
 
-/* Judging Page (Moral Machine Core Layout) */
-.pack-tabs {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #e7eef5;
-  padding: 5px;
-  border-radius: 12px;
-  margin-bottom: 14px;
-  flex-wrap: wrap;
+/* Judging Page — Streamlined Single-Screen Focus Layout */
+.judging-clean {
+  max-width: 1180px;
+  margin: 0 auto;
 }
 
-.pack-tab {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 13.5px;
-  font-weight: 700;
-  padding: 7px 14px;
-  border-radius: 8px;
-  transition: background 0.15s, color 0.15s;
-}
-
-.pack-tab.active {
-  background: #ffffff;
-  color: var(--navy);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
-}
-
-.thinking-points-bar,
-.debate-bar {
+.judging-compact-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  flex-wrap: wrap;
-  margin-top: 10px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
 }
 
-.thinking-label {
-  display: inline-flex;
+.judging-bar-left {
+  display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 13px;
-  font-weight: 800;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pack-select {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.job-meta-text {
+  font-size: 14px;
+  font-weight: 700;
   color: var(--teal);
+  background: var(--teal-soft);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.progress-counter-clean {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.progress-bar-slim {
+  height: 4px;
+  background: #dde5ee;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.judging-prompt-clean {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 18px;
+}
+
+.judging-prompt {
+  font-size: clamp(21px, 2.3vw, 27px);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  margin: 0 0 8px;
+  color: var(--navy);
+}
+
+.judging-story-clean {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.btn-active-outline {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.discuss-drawer {
+  max-width: 880px;
+  margin: 14px auto 0;
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.drawer-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.drawer-q p {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.drawer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.drawer-tag-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.drawer-memo label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.drawer-memo textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  resize: vertical;
 }
 
 .thinking-chip {
   background: var(--teal-soft);
   color: var(--teal-dark);
   border: 1px solid #b8dfd6;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 3px 11px;
+  padding: 2px 9px;
   border-radius: 999px;
-}
-
-.debate-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--amber);
 }
 
 .debate-chip {
   background: var(--amber-soft);
   color: #92400e;
   border: 1px solid #fcd34d;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 3px 11px;
+  padding: 2px 9px;
   border-radius: 999px;
 }
 
@@ -655,23 +739,23 @@ select:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 13px 18px;
+  padding: 10px 16px;
   border-bottom: 1px solid var(--line);
   background: #fafcfe;
 }
 
 .choice-badge {
   font-weight: 800;
-  font-size: 14px;
-  padding: 3px 10px;
+  font-size: 13px;
+  padding: 2px 9px;
   border-radius: 6px;
   background: var(--navy);
   color: #ffffff;
 }
 
 .choice-status {
-  font-size: 13.5px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
   color: var(--teal);
 }
 
@@ -680,53 +764,25 @@ select:focus-visible {
 }
 
 .choice-visual {
-  padding: 12px 14px 8px;
+  padding: 8px 12px 4px;
   background: #ffffff;
 }
 
 .scene-svg {
   width: 100%;
+  max-height: 192px;
   height: auto;
   display: block;
 }
 
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.scene-badge {
-  font-size: 12px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 6px;
-}
-
-.badge-info {
-  background: #eff6ff;
-  color: #1d4ed8;
-}
-
-.badge-warn {
-  background: #fff1f2;
-  color: #be123c;
-}
-
-.badge-safe {
-  background: #ecfdf5;
-  color: #047857;
-}
-
 .choice-body {
-  padding: 14px 18px 18px;
+  padding: 12px 16px 14px;
   border-top: 1px solid #eef2f6;
 }
 
 .choice-title {
-  margin: 0 0 8px;
-  font-size: 18px;
+  margin: 0 0 6px;
+  font-size: 16.5px;
   line-height: 1.38;
   font-weight: 800;
   color: var(--navy);
@@ -734,7 +790,8 @@ select:focus-visible {
 
 .choice-result {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 13.8px;
+  line-height: 1.48;
   color: var(--muted);
 }
 
@@ -746,23 +803,26 @@ select:focus-visible {
 .btn-summary-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: var(--coral);
-  color: #ffffff;
-  border: 0;
-  border-radius: 8px;
-  padding: 8px 18px;
-  font-size: 14px;
+  gap: 5px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 13px;
   font-weight: 700;
-  transition: background 0.15s;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .btn-summary-toggle:hover {
-  background: var(--coral-dark);
+  background: #f1f5f9;
+  color: var(--navy);
 }
 
 .btn-summary-toggle.is-open {
-  background: #9f2d29;
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #ffffff;
 }
 
 .summary-panel {
@@ -1631,6 +1691,7 @@ select:focus-visible {
   .choices-pair,
   .reason-grid,
   .discussion-cards,
+  .drawer-row,
   .highlights-grid,
   .quiz-options,
   .designer-row,
@@ -5946,22 +6007,15 @@ select:focus-visible {
   'use strict';
   const App = (global.EthicsApp = global.EthicsApp || {});
 
+  /**
+   * 간결한 결과 요약 패널 (요약 보기 클릭 시에만 표시)
+   */
   function renderSummaryPanel(opt, side, level, isOpen) {
     const dom = App.dom;
     const s = opt.summary;
     const stakeholders = s.affectedStakeholders
       .map(function (item) {
         return '<li>' + dom.esc(item) + '</li>';
-      })
-      .join('');
-    const benefits = s.benefitTags
-      .map(function (t) {
-        return '<span class="mini-tag tag-safe">+ ' + dom.esc(t) + '</span>';
-      })
-      .join('');
-    const risks = s.riskTags
-      .map(function (t) {
-        return '<span class="mini-tag tag-warn">! ' + dom.esc(t) + '</span>';
       })
       .join('');
 
@@ -5971,47 +6025,29 @@ select:focus-visible {
       (isOpen ? ' open' : '') +
       '" aria-label="선택 ' +
       side +
-      ' 상세 요약">' +
-      '  <div class="summary-inner">' +
-      '    <div class="summary-label">선택 ' +
+      ' 요약">' +
+      '  <div class="summary-label">선택 ' +
       side +
-      ' 결과 요약</div>' +
-      '    <p class="summary-cause">' +
-      dom.esc(s.cause[level]) +
-      '</p>' +
-      '    <div class="summary-subhead">영향을 받는 사람들</div>' +
-      '    <ul class="summary-list">' +
+      ' 핵심 영향</div>' +
+      '  <ul class="summary-list">' +
       stakeholders +
-      '    </ul>' +
-      '    <div class="summary-tags">' +
-      benefits +
-      risks +
-      '    </div>' +
-      '    <div class="summary-note">' +
+      '  </ul>' +
+      '  <div class="summary-note">' +
       dom.icon('info', 14) +
-      '      <span>' +
+      '    <span>' +
       dom.esc(s.principleNote[level]) +
       '</span>' +
-      '    </div>' +
       '  </div>' +
       '</aside>'
     );
   }
 
+  /**
+   * 핵심만 담은 깔끔한 A/B 선택 카드 (중복 배지·장황한 상태 문구 제거)
+   */
   function renderChoiceCard(scenario, opt, side, level, selectedChoice, summaryOpen) {
     const dom = App.dom;
     const isSelected = selectedChoice === side;
-    const badgesHtml = (opt.badges || [])
-      .map(function (b) {
-        return (
-          '<span class="scene-badge badge-' +
-          dom.esc(b.tone) +
-          '">' +
-          dom.esc(b.label) +
-          '</span>'
-        );
-      })
-      .join('');
 
     return (
       '<div class="choice-column">' +
@@ -6028,15 +6064,12 @@ select:focus-visible {
       '      <span class="choice-badge">선택 ' +
       side +
       '</span>' +
-      '      <span class="choice-status">' +
-      (isSelected ? dom.icon('checkCircle', 16) + ' 선택됨' : '이 선택 고르기') +
-      '</span>' +
+      (isSelected
+        ? '<span class="choice-status">' + dom.icon('checkCircle', 16) + ' 선택됨</span>'
+        : '') +
       '    </div>' +
       '    <div class="choice-visual">' +
       App.illustrations.renderSceneIllustration(scenario.sceneType, side) +
-      '      <div class="badge-row">' +
-      badgesHtml +
-      '      </div>' +
       '    </div>' +
       '    <div class="choice-body">' +
       '      <h3 class="choice-title">' +
@@ -6053,7 +6086,7 @@ select:focus-visible {
       '" data-toggle-summary="' +
       side +
       '">' +
-      (summaryOpen ? dom.icon('eyeOff', 15) + ' 숨기기' : dom.icon('eye', 15) + ' 요약 보기') +
+      (summaryOpen ? dom.icon('eyeOff', 14) + ' 요약 닫기' : dom.icon('eye', 14) + ' 요약 보기') +
       '    </button>' +
       '  </div>' +
       '  <div class="summary-mobile-slot">' +
@@ -6063,79 +6096,60 @@ select:focus-visible {
     );
   }
 
-  function renderReflectionPanel(scenario, decision, level) {
+  /**
+   * 선택적 접기/펼치기 토론·메모 서랍 (기본은 접혀 있어 한눈에 집중)
+   */
+  function renderDiscussDrawer(scenario, decision, level, isOpen) {
+    if (!isOpen) return '';
     const dom = App.dom;
-    if (!decision || !decision.choice || decision.choice === 'skip') {
-      return '';
-    }
-    const reasons = App.REASONS[level];
-    const selectedReasons = decision.selectedReasons || [];
-    const memo = decision.memo || '';
+    const memo = (decision && decision.memo) || '';
 
-    const chipsHtml = reasons
-      .map(function (r, i) {
-        const checked = selectedReasons.indexOf(r) !== -1;
-        return (
-          '<label class="reason-chip ' +
-          (checked ? 'checked' : '') +
-          '">' +
-          '  <input type="checkbox" data-reason-idx="' +
-          i +
-          '" value="' +
-          dom.esc(r) +
-          '" ' +
-          (checked ? 'checked' : '') +
-          ' />' +
-          '  <span>' +
-          dom.esc(r) +
-          '</span>' +
-          '</label>'
-        );
-      })
-      .join('');
+    const thinkingHtml =
+      scenario.thinkingPoints && scenario.thinkingPoints.length > 0
+        ? '<div class="drawer-tags">' +
+          '<span class="drawer-tag-label">생각할 점</span>' +
+          scenario.thinkingPoints
+            .map(function (pt) {
+              return '<span class="thinking-chip">' + dom.esc(pt) + '</span>';
+            })
+            .join('') +
+          '</div>'
+        : '';
+
+    const debateHtml =
+      scenario.debateOptions && scenario.debateOptions.length > 0
+        ? '<div class="drawer-tags">' +
+          '<span class="drawer-tag-label">선택 토의</span>' +
+          scenario.debateOptions
+            .map(function (opt, i) {
+              return '<span class="debate-chip">' + (i + 1) + '. ' + dom.esc(opt) + '</span>';
+            })
+            .join('') +
+          '</div>'
+        : '';
 
     return (
-      '<section class="reflection-box" id="reflection-panel" aria-label="선택 이유 돌아보기">' +
-      '  <div class="reflection-head">' +
-      '    <div>' +
-      '      <h3>왜 선택 ' +
-      dom.esc(decision.choice) +
-      '를 골랐나요?</h3>' +
-      '      <p>중요하게 생각한 기준을 골라 보거나 내 생각을 한 줄로 남겨 보세요. (선택 사항)</p>' +
-      '    </div>' +
-      '  </div>' +
-      '  <div class="reason-grid">' +
-      chipsHtml +
-      '  </div>' +
-      '  <div class="memo-wrap">' +
-      '    <label for="reflection-memo">내 말로 적는 이유 <span class="muted">(개인정보·실명은 적지 마세요)</span></label>' +
-      '    <textarea id="reflection-memo" rows="2" maxlength="400" placeholder="' +
-      (level === 'elementary'
-        ? '나는 …을 가장 중요하게 생각해서 이 선택을 했어요.'
-        : '이 상황에서 …의 가치와 책임을 우선하여 선택했습니다.') +
-      '">' +
-      dom.esc(memo) +
-      '</textarea>' +
-      '    <div class="char-counter"><span id="memo-count">' +
-      memo.length +
-      '</span> / 400</div>' +
-      '  </div>' +
-      '  <div class="discussion-cards">' +
-      '    <div class="discuss-card">' +
+      '<section class="discuss-drawer" id="discuss-drawer" aria-label="토론 질문 및 한 줄 메모">' +
+      '  <div class="drawer-row">' +
+      '    <div class="drawer-q">' +
       '      <div class="discuss-label">' +
-      dom.icon('compass', 15) +
-      ' 다른 관점도 만나기</div>' +
-      '      <p>' +
-      dom.esc(scenario.otherPerspective[level]) +
-      '</p>' +
-      '    </div>' +
-      '    <div class="discuss-card discuss-talk">' +
-      '      <div class="discuss-label">' +
-      dom.icon('messageSquare', 15) +
-      ' 함께 이야기할 토론 질문</div>' +
+      dom.icon('messageSquare', 14) +
+      ' 함께 이야기할 질문</div>' +
       '      <p>' +
       dom.esc(scenario.discussionQuestion[level]) +
       '</p>' +
+      thinkingHtml +
+      debateHtml +
+      '    </div>' +
+      '    <div class="drawer-memo">' +
+      '      <label for="reflection-memo">나의 한 줄 이유 <span class="muted">(선택 · 개인정보 금지)</span></label>' +
+      '      <textarea id="reflection-memo" rows="2" maxlength="300" placeholder="' +
+      (level === 'elementary'
+        ? '이 선택을 고른 이유를 짧게 적어 보세요.'
+        : '판단의 핵심 근거를 한 줄로 정리해 보세요.') +
+      '">' +
+      dom.esc(memo) +
+      '</textarea>' +
       '    </div>' +
       '  </div>' +
       '</section>'
@@ -6145,7 +6159,7 @@ select:focus-visible {
   App.dilemmaCard = {
     renderSummaryPanel: renderSummaryPanel,
     renderChoiceCard: renderChoiceCard,
-    renderReflectionPanel: renderReflectionPanel,
+    renderDiscussDrawer: renderDiscussDrawer,
   };
 })(window);
 
@@ -6712,7 +6726,7 @@ select:focus-visible {
     if (state.isTransitioning) {
       return (
         '<div class="transition-overlay">' +
-        dom.icon('compass', 36, 'spin-gear') +
+        dom.icon('compass', 32, 'spin-gear') +
         '<span>다음 상황을 불러오는 중...</span>' +
         '</div>'
       );
@@ -6720,120 +6734,64 @@ select:focus-visible {
 
     const leftSummaryOpen = state.summaryOpen.A;
     const rightSummaryOpen = state.summaryOpen.B;
-
     const coreLen = App.getScenarios(level, 'core5').length;
     const workLen = App.getScenarios(level, 'workplace10').length;
     const allLen = App.getScenarios(level, 'all').length;
 
-    const packTabsHtml =
-      '<div class="pack-tabs" role="tablist" aria-label="딜레마 세트 선택">' +
-      [
-        {
-          id: 'core5',
-          label:
-            level === 'elementary'
-              ? '초등 핵심 ' + coreLen + '문항'
-              : '중등 미래직업 ' + coreLen + '문항',
-        },
-        { id: 'workplace10', label: '직업 현장 ' + workLen + '문항' },
-        { id: 'all', label: '전체 ' + allLen + '문항' },
-      ]
-        .map(function (p) {
-          return (
-            '<button type="button" role="tab" class="pack-tab ' +
-            (state.scenarioPack === p.id ? 'active' : '') +
-            '" data-set-pack="' +
-            p.id +
-            '" aria-selected="' +
-            (state.scenarioPack === p.id ? 'true' : 'false') +
-            '">' +
-            dom.esc(p.label) +
-            '</button>'
-          );
-        })
-        .join('') +
-      '</div>';
-
-    const thinkingHtml =
-      scenario.thinkingPoints && scenario.thinkingPoints.length > 0
-        ? '<div class="thinking-points-bar">' +
-          '  <span class="thinking-label">' +
-          dom.icon('sparkles', 14) +
-          ' 생각할 점</span>' +
-          scenario.thinkingPoints
-            .map(function (pt) {
-              return '<span class="thinking-chip">' + dom.esc(pt) + '</span>';
-            })
-            .join('') +
-          '</div>'
-        : '';
-
-    const debateHtml =
-      scenario.debateOptions && scenario.debateOptions.length > 0
-        ? '<div class="debate-bar">' +
-          '  <span class="debate-label">' +
-          dom.icon('messageSquare', 14) +
-          ' 선택 토의 관점</span>' +
-          scenario.debateOptions
-            .map(function (opt, i) {
-              return (
-                '<span class="debate-chip">' +
-                (i + 1) +
-                '. ' +
-                dom.esc(opt) +
-                '</span>'
-              );
-            })
-            .join('') +
-          '</div>'
-        : '';
+    const packSelectHtml =
+      '<select class="pack-select" data-pack-select aria-label="딜레마 세트 선택">' +
+      '  <option value="core5" ' +
+      (state.scenarioPack === 'core5' ? 'selected' : '') +
+      '>' +
+      (level === 'elementary'
+        ? '초등 핵심 ' + coreLen + '문항'
+        : '중등 미래직업 ' + coreLen + '문항') +
+      '</option>' +
+      '  <option value="workplace10" ' +
+      (state.scenarioPack === 'workplace10' ? 'selected' : '') +
+      '>직업 현장 ' +
+      workLen +
+      '문항</option>' +
+      '  <option value="all" ' +
+      (state.scenarioPack === 'all' ? 'selected' : '') +
+      '>전체 ' +
+      allLen +
+      '문항</option>' +
+      '</select>';
 
     return (
-      '<section aria-label="직업윤리 딜레마 판단">' +
-      packTabsHtml +
-      '  <div class="judging-topbar">' +
-      '    <div class="job-meta">' +
-      '      <span class="job-pill">' +
-      dom.esc(scenario.locationTag) +
-      ' · ' +
+      '<section class="judging-clean" aria-label="직업윤리 딜레마 판단">' +
+      // 1줄 통합 상단 메타 바
+      '  <div class="judging-compact-bar">' +
+      '    <div class="judging-bar-left">' +
+      packSelectHtml +
+      '      <span class="job-meta-text">' +
       dom.esc(scenario.jobTitle) +
       '</span>' +
-      '      <span class="principle-pill">' +
-      dom.esc(scenario.principleCategory) +
-      '</span>' +
       '    </div>' +
-      '    <div class="judging-controls">' +
-      '      <label class="mode-switch" title="켜면 선택 후 이유를 기록하고 토론 질문을 확인합니다">' +
-      '        <input type="checkbox" data-toggle-reflect ' +
-      (state.reflectionMode ? 'checked' : '') +
-      ' />' +
-      '        <span>수업·이유 기록 모드</span>' +
-      '      </label>' +
-      '      <span class="progress-counter">' +
+      '    <span class="progress-counter-clean">' +
       (idx + 1) +
       ' / ' +
       total +
       '</span>' +
-      '    </div>' +
       '  </div>' +
-      '  <div class="progress-bar" role="progressbar" aria-valuenow="' +
+      '  <div class="progress-bar-slim" role="progressbar" aria-valuenow="' +
       pct +
       '" aria-valuemin="0" aria-valuemax="100">' +
       '    <div class="progress-fill" style="width:' +
       pct +
       '%"></div>' +
       '  </div>' +
-      '  <div class="judging-prompt-box">' +
+      // 핵심 질문 + 간결한 상황 설명
+      '  <div class="judging-prompt-clean">' +
       '    <h1 class="judging-prompt">' +
       dom.esc(scenario.prompt[level]) +
       '</h1>' +
-      '    <p class="judging-story">' +
+      '    <p class="judging-story-clean">' +
       dom.esc(scenario.contextStory[level]) +
       '</p>' +
-      thinkingHtml +
-      debateHtml +
       '  </div>' +
-      // 모럴 머신형 4열 스테이지 (좌측 요약 | 선택 A | 선택 B | 우측 요약)
+      // 좌/우 2단 핵심 카드 스테이지 (+ 선택 시에만 열리는 Sticky 요약 패널)
       '  <div class="dilemma-stage">' +
       '    <div class="desktop-summary-slot ' +
       (leftSummaryOpen ? 'has-open' : '') +
@@ -6874,28 +6832,38 @@ select:focus-visible {
       ) +
       '    </div>' +
       '  </div>' +
-      (state.reflectionMode
-        ? App.dilemmaCard.renderReflectionPanel(scenario, decision, level)
-        : '') +
+      // 1줄 하단 컨트롤 바 (이전 · 건너뛰기 | 토론·메모 토글 · 다음 상황)
       '  <div class="judging-footer-actions">' +
       '    <div class="action-group">' +
-      '      <button type="button" class="btn btn-outline" data-prev-scenario ' +
+      '      <button type="button" class="btn btn-outline btn-sm" data-prev-scenario ' +
       (idx === 0 ? 'disabled' : '') +
       '>' +
-      dom.icon('chevronLeft', 16) +
-      ' 이전 상황</button>' +
-      '      <button type="button" class="btn btn-subtle" data-skip-scenario>이 상황 건너뛰기</button>' +
+      dom.icon('chevronLeft', 15) +
+      ' 이전</button>' +
+      '      <button type="button" class="btn btn-subtle btn-sm" data-skip-scenario>건너뛰기</button>' +
       '    </div>' +
       '    <div class="action-group">' +
+      '      <button type="button" class="btn btn-outline btn-sm ' +
+      (state.discussOpen ? 'btn-active-outline' : '') +
+      '" data-toggle-discuss>' +
+      dom.icon('messageSquare', 15) +
+      (state.discussOpen ? ' 토론·메모 닫기' : ' 토론·메모') +
+      '</button>' +
       '      <button type="button" class="btn btn-primary" data-next-scenario ' +
       (!decision.choice ? 'disabled' : '') +
       '>' +
-      (idx === total - 1 ? '결과 스펙트럼 보기' : '다음 상황') +
+      (idx === total - 1 ? '결과 보기' : '다음 상황') +
       ' ' +
       dom.icon('chevronRight', 16) +
       '</button>' +
       '    </div>' +
       '  </div>' +
+      App.dilemmaCard.renderDiscussDrawer(
+        scenario,
+        decision,
+        level,
+        state.discussOpen
+      ) +
       '</section>'
     );
   }
@@ -7227,7 +7195,7 @@ select:focus-visible {
     level: 'elementary', // 'elementary' | 'middle'
     scenarioPack: 'core5', // 'core5' | 'workplace10' | 'all'
     currentIndex: 0,
-    reflectionMode: true, // true: 수업·이유 기록 모드 / false: 모럴 머신식 빠른 선택 모드
+    discussOpen: false, // 기본 접힘: 핵심만 한눈에 보고 필요 시 토론·메모 열기
     summaryOpen: { A: false, B: false }, // 모럴 머신 Sticky 요약 보기 상태
     isTransitioning: false,
     decisions: {},
@@ -7480,13 +7448,17 @@ select:focus-visible {
         selectedReasons: prev.selectedReasons || [],
         memo: prev.memo || '',
       };
+      render();
+      return;
+    }
 
-      if (!state.reflectionMode) {
-        advanceScenario();
-      } else {
-        render();
-        const rp = document.getElementById('reflection-panel');
-        if (rp) rp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // 토론·메모 서랍 열기/닫기
+    if (target.hasAttribute('data-toggle-discuss')) {
+      state.discussOpen = !state.discussOpen;
+      render();
+      if (state.discussOpen) {
+        const dr = document.getElementById('discuss-drawer');
+        if (dr) dr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
       return;
     }
@@ -7662,33 +7634,13 @@ select:focus-visible {
   function handleChange(e) {
     const el = e.target;
 
-    if (el.hasAttribute('data-toggle-reflect')) {
-      state.reflectionMode = el.checked;
-      App.dom.showToast(
-        state.reflectionMode
-          ? '수업·이유 기록 모드를 켰어요.'
-          : '빠른 선택 모드(클릭 즉시 다음 문항)로 전환했어요.'
-      );
-      render();
-      return;
-    }
-
-    if (el.hasAttribute('data-reason-idx')) {
-      const active = getActiveScenarios();
-      const scenario = active[Math.min(state.currentIndex, active.length - 1)];
-      const dec = state.decisions[scenario.id];
-      if (!dec) return;
-      const val = el.value;
-      const list = dec.selectedReasons || [];
-      if (el.checked) {
-        if (list.indexOf(val) === -1) list.push(val);
-      } else {
-        dec.selectedReasons = list.filter(function (x) {
-          return x !== val;
-        });
+    if (el.hasAttribute('data-pack-select')) {
+      const pack = el.value;
+      if (pack === 'core5' || pack === 'workplace10' || pack === 'all') {
+        state.scenarioPack = pack;
+        state.currentIndex = 0;
+        render();
       }
-      const chip = el.closest('.reason-chip');
-      if (chip) chip.classList.toggle('checked', el.checked);
       return;
     }
 
@@ -7717,11 +7669,13 @@ select:focus-visible {
     if (el.id === 'reflection-memo') {
       const active = getActiveScenarios();
       const scenario = active[Math.min(state.currentIndex, active.length - 1)];
-      if (state.decisions[scenario.id]) {
-        state.decisions[scenario.id].memo = el.value;
-      }
-      const cnt = document.getElementById('memo-count');
-      if (cnt) cnt.textContent = String(el.value.length);
+      const prev = state.decisions[scenario.id] || {
+        choice: null,
+        selectedReasons: [],
+        memo: '',
+      };
+      prev.memo = el.value;
+      state.decisions[scenario.id] = prev;
       return;
     }
 

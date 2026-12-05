@@ -20,7 +20,7 @@
     if (state.isTransitioning) {
       return (
         '<div class="transition-overlay">' +
-        dom.icon('compass', 36, 'spin-gear') +
+        dom.icon('compass', 32, 'spin-gear') +
         '<span>다음 상황을 불러오는 중...</span>' +
         '</div>'
       );
@@ -28,120 +28,64 @@
 
     const leftSummaryOpen = state.summaryOpen.A;
     const rightSummaryOpen = state.summaryOpen.B;
-
     const coreLen = App.getScenarios(level, 'core5').length;
     const workLen = App.getScenarios(level, 'workplace10').length;
     const allLen = App.getScenarios(level, 'all').length;
 
-    const packTabsHtml =
-      '<div class="pack-tabs" role="tablist" aria-label="딜레마 세트 선택">' +
-      [
-        {
-          id: 'core5',
-          label:
-            level === 'elementary'
-              ? '초등 핵심 ' + coreLen + '문항'
-              : '중등 미래직업 ' + coreLen + '문항',
-        },
-        { id: 'workplace10', label: '직업 현장 ' + workLen + '문항' },
-        { id: 'all', label: '전체 ' + allLen + '문항' },
-      ]
-        .map(function (p) {
-          return (
-            '<button type="button" role="tab" class="pack-tab ' +
-            (state.scenarioPack === p.id ? 'active' : '') +
-            '" data-set-pack="' +
-            p.id +
-            '" aria-selected="' +
-            (state.scenarioPack === p.id ? 'true' : 'false') +
-            '">' +
-            dom.esc(p.label) +
-            '</button>'
-          );
-        })
-        .join('') +
-      '</div>';
-
-    const thinkingHtml =
-      scenario.thinkingPoints && scenario.thinkingPoints.length > 0
-        ? '<div class="thinking-points-bar">' +
-          '  <span class="thinking-label">' +
-          dom.icon('sparkles', 14) +
-          ' 생각할 점</span>' +
-          scenario.thinkingPoints
-            .map(function (pt) {
-              return '<span class="thinking-chip">' + dom.esc(pt) + '</span>';
-            })
-            .join('') +
-          '</div>'
-        : '';
-
-    const debateHtml =
-      scenario.debateOptions && scenario.debateOptions.length > 0
-        ? '<div class="debate-bar">' +
-          '  <span class="debate-label">' +
-          dom.icon('messageSquare', 14) +
-          ' 선택 토의 관점</span>' +
-          scenario.debateOptions
-            .map(function (opt, i) {
-              return (
-                '<span class="debate-chip">' +
-                (i + 1) +
-                '. ' +
-                dom.esc(opt) +
-                '</span>'
-              );
-            })
-            .join('') +
-          '</div>'
-        : '';
+    const packSelectHtml =
+      '<select class="pack-select" data-pack-select aria-label="딜레마 세트 선택">' +
+      '  <option value="core5" ' +
+      (state.scenarioPack === 'core5' ? 'selected' : '') +
+      '>' +
+      (level === 'elementary'
+        ? '초등 핵심 ' + coreLen + '문항'
+        : '중등 미래직업 ' + coreLen + '문항') +
+      '</option>' +
+      '  <option value="workplace10" ' +
+      (state.scenarioPack === 'workplace10' ? 'selected' : '') +
+      '>직업 현장 ' +
+      workLen +
+      '문항</option>' +
+      '  <option value="all" ' +
+      (state.scenarioPack === 'all' ? 'selected' : '') +
+      '>전체 ' +
+      allLen +
+      '문항</option>' +
+      '</select>';
 
     return (
-      '<section aria-label="직업윤리 딜레마 판단">' +
-      packTabsHtml +
-      '  <div class="judging-topbar">' +
-      '    <div class="job-meta">' +
-      '      <span class="job-pill">' +
-      dom.esc(scenario.locationTag) +
-      ' · ' +
+      '<section class="judging-clean" aria-label="직업윤리 딜레마 판단">' +
+      // 1줄 통합 상단 메타 바
+      '  <div class="judging-compact-bar">' +
+      '    <div class="judging-bar-left">' +
+      packSelectHtml +
+      '      <span class="job-meta-text">' +
       dom.esc(scenario.jobTitle) +
       '</span>' +
-      '      <span class="principle-pill">' +
-      dom.esc(scenario.principleCategory) +
-      '</span>' +
       '    </div>' +
-      '    <div class="judging-controls">' +
-      '      <label class="mode-switch" title="켜면 선택 후 이유를 기록하고 토론 질문을 확인합니다">' +
-      '        <input type="checkbox" data-toggle-reflect ' +
-      (state.reflectionMode ? 'checked' : '') +
-      ' />' +
-      '        <span>수업·이유 기록 모드</span>' +
-      '      </label>' +
-      '      <span class="progress-counter">' +
+      '    <span class="progress-counter-clean">' +
       (idx + 1) +
       ' / ' +
       total +
       '</span>' +
-      '    </div>' +
       '  </div>' +
-      '  <div class="progress-bar" role="progressbar" aria-valuenow="' +
+      '  <div class="progress-bar-slim" role="progressbar" aria-valuenow="' +
       pct +
       '" aria-valuemin="0" aria-valuemax="100">' +
       '    <div class="progress-fill" style="width:' +
       pct +
       '%"></div>' +
       '  </div>' +
-      '  <div class="judging-prompt-box">' +
+      // 핵심 질문 + 간결한 상황 설명
+      '  <div class="judging-prompt-clean">' +
       '    <h1 class="judging-prompt">' +
       dom.esc(scenario.prompt[level]) +
       '</h1>' +
-      '    <p class="judging-story">' +
+      '    <p class="judging-story-clean">' +
       dom.esc(scenario.contextStory[level]) +
       '</p>' +
-      thinkingHtml +
-      debateHtml +
       '  </div>' +
-      // 모럴 머신형 4열 스테이지 (좌측 요약 | 선택 A | 선택 B | 우측 요약)
+      // 좌/우 2단 핵심 카드 스테이지 (+ 선택 시에만 열리는 Sticky 요약 패널)
       '  <div class="dilemma-stage">' +
       '    <div class="desktop-summary-slot ' +
       (leftSummaryOpen ? 'has-open' : '') +
@@ -182,28 +126,38 @@
       ) +
       '    </div>' +
       '  </div>' +
-      (state.reflectionMode
-        ? App.dilemmaCard.renderReflectionPanel(scenario, decision, level)
-        : '') +
+      // 1줄 하단 컨트롤 바 (이전 · 건너뛰기 | 토론·메모 토글 · 다음 상황)
       '  <div class="judging-footer-actions">' +
       '    <div class="action-group">' +
-      '      <button type="button" class="btn btn-outline" data-prev-scenario ' +
+      '      <button type="button" class="btn btn-outline btn-sm" data-prev-scenario ' +
       (idx === 0 ? 'disabled' : '') +
       '>' +
-      dom.icon('chevronLeft', 16) +
-      ' 이전 상황</button>' +
-      '      <button type="button" class="btn btn-subtle" data-skip-scenario>이 상황 건너뛰기</button>' +
+      dom.icon('chevronLeft', 15) +
+      ' 이전</button>' +
+      '      <button type="button" class="btn btn-subtle btn-sm" data-skip-scenario>건너뛰기</button>' +
       '    </div>' +
       '    <div class="action-group">' +
+      '      <button type="button" class="btn btn-outline btn-sm ' +
+      (state.discussOpen ? 'btn-active-outline' : '') +
+      '" data-toggle-discuss>' +
+      dom.icon('messageSquare', 15) +
+      (state.discussOpen ? ' 토론·메모 닫기' : ' 토론·메모') +
+      '</button>' +
       '      <button type="button" class="btn btn-primary" data-next-scenario ' +
       (!decision.choice ? 'disabled' : '') +
       '>' +
-      (idx === total - 1 ? '결과 스펙트럼 보기' : '다음 상황') +
+      (idx === total - 1 ? '결과 보기' : '다음 상황') +
       ' ' +
       dom.icon('chevronRight', 16) +
       '</button>' +
       '    </div>' +
       '  </div>' +
+      App.dilemmaCard.renderDiscussDrawer(
+        scenario,
+        decision,
+        level,
+        state.discussOpen
+      ) +
       '</section>'
     );
   }

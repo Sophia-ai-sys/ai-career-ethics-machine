@@ -18,7 +18,7 @@
     level: 'elementary', // 'elementary' | 'middle'
     scenarioPack: 'core5', // 'core5' | 'workplace10' | 'all'
     currentIndex: 0,
-    reflectionMode: true, // true: 수업·이유 기록 모드 / false: 모럴 머신식 빠른 선택 모드
+    discussOpen: false, // 기본 접힘: 핵심만 한눈에 보고 필요 시 토론·메모 열기
     summaryOpen: { A: false, B: false }, // 모럴 머신 Sticky 요약 보기 상태
     isTransitioning: false,
     decisions: {},
@@ -271,13 +271,17 @@
         selectedReasons: prev.selectedReasons || [],
         memo: prev.memo || '',
       };
+      render();
+      return;
+    }
 
-      if (!state.reflectionMode) {
-        advanceScenario();
-      } else {
-        render();
-        const rp = document.getElementById('reflection-panel');
-        if (rp) rp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // 토론·메모 서랍 열기/닫기
+    if (target.hasAttribute('data-toggle-discuss')) {
+      state.discussOpen = !state.discussOpen;
+      render();
+      if (state.discussOpen) {
+        const dr = document.getElementById('discuss-drawer');
+        if (dr) dr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
       return;
     }
@@ -453,33 +457,13 @@
   function handleChange(e) {
     const el = e.target;
 
-    if (el.hasAttribute('data-toggle-reflect')) {
-      state.reflectionMode = el.checked;
-      App.dom.showToast(
-        state.reflectionMode
-          ? '수업·이유 기록 모드를 켰어요.'
-          : '빠른 선택 모드(클릭 즉시 다음 문항)로 전환했어요.'
-      );
-      render();
-      return;
-    }
-
-    if (el.hasAttribute('data-reason-idx')) {
-      const active = getActiveScenarios();
-      const scenario = active[Math.min(state.currentIndex, active.length - 1)];
-      const dec = state.decisions[scenario.id];
-      if (!dec) return;
-      const val = el.value;
-      const list = dec.selectedReasons || [];
-      if (el.checked) {
-        if (list.indexOf(val) === -1) list.push(val);
-      } else {
-        dec.selectedReasons = list.filter(function (x) {
-          return x !== val;
-        });
+    if (el.hasAttribute('data-pack-select')) {
+      const pack = el.value;
+      if (pack === 'core5' || pack === 'workplace10' || pack === 'all') {
+        state.scenarioPack = pack;
+        state.currentIndex = 0;
+        render();
       }
-      const chip = el.closest('.reason-chip');
-      if (chip) chip.classList.toggle('checked', el.checked);
       return;
     }
 
@@ -508,11 +492,13 @@
     if (el.id === 'reflection-memo') {
       const active = getActiveScenarios();
       const scenario = active[Math.min(state.currentIndex, active.length - 1)];
-      if (state.decisions[scenario.id]) {
-        state.decisions[scenario.id].memo = el.value;
-      }
-      const cnt = document.getElementById('memo-count');
-      if (cnt) cnt.textContent = String(el.value.length);
+      const prev = state.decisions[scenario.id] || {
+        choice: null,
+        selectedReasons: [],
+        memo: '',
+      };
+      prev.memo = el.value;
+      state.decisions[scenario.id] = prev;
       return;
     }
 
